@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────── PROSTUTI design tokens ───────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f8f6f2;            /* warm off-white */
+  --surface: #ffffff;
+  --surface-2: #f3f1ec;
+  --surface-3: #ebe8e1;
+  --line: #e6e2da;
+  --line-strong: #d6d1c6;
+  --ink: #1b2132;           /* deep slate */
+  --ink-2: #3d4457;
+  --muted: #646b7d;
+  --subtle: #8b91a0;
+
+  --primary: #3c3fd6;       /* deep indigo / royal blue */
+  --primary-hover: #2f31b8;
+  --primary-ink: #ffffff;
+  --primary-soft: #eceeff;
+  --primary-line: #cfd2ff;
+
+  --violet: #7a5af0;        /* soft violet */
+  --violet-soft: #f1edff;
+
+  --success: #0b8a5f;       /* emerald */
+  --success-soft: #e3f6ee;
+  --warning: #b86e00;
+  --warning-soft: #fdf1dc;
+  --danger: #d1344c;
+  --danger-soft: #fde8eb;
+  --info: #0a7ea4;
+  --info-soft: #e1f3f9;
+
+  /* chart categorical (validated: light surface) */
+  --c1: #4547d9;
+  --c2: #0e9f6e;
+  --c3: #d97706;
+  --c4: #9b5de5;
+  --c5: #db4c77;
+  --c6: #0891b2;
+  --grid: #ece9e2;
+
+  --shadow-sm: 0 1px 2px rgba(27, 33, 50, 0.05);
+  --shadow-md: 0 1px 2px rgba(27, 33, 50, 0.04), 0 6px 16px -6px rgba(27, 33, 50, 0.1);
+  --shadow-lg: 0 2px 6px rgba(27, 33, 50, 0.05), 0 24px 48px -16px rgba(27, 33, 50, 0.18);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --surface: #121829;
+  --surface-2: #182036;
+  --surface-3: #1f2842;
+  --line: #242d47;
+  --line-strong: #323d5d;
+  --ink: #e8ebf4;
+  --ink-2: #c6cbda;
+  --muted: #98a0b6;
+  --subtle: #6f7891;
+
+  --primary: #7c80ff;
+  --primary-hover: #9497ff;
+  --primary-ink: #0b1020;
+  --primary-soft: #1d2250;
+  --primary-line: #2f3577;
+
+  --violet: #a58cf5;
+  --violet-soft: #251f4a;
+
+  --success: #34c48f;
+  --success-soft: #0f2d26;
+  --warning: #f0a845;
+  --warning-soft: #33260f;
+  --danger: #f2718a;
+  --danger-soft: #3a1720;
+  --info: #4cc0e3;
+  --info-soft: #0e2a38;
+
+  /* chart categorical (validated: dark surface) */
+  --c1: #7c80ff;
+  --c2: #14a87a;
+  --c3: #d48a1e;
+  --c4: #9f78e8;
+  --c5: #e85a88;
+  --c6: #1a9ebd;
+  --grid: #222a42;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 20px -8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, 0.3), 0 24px 48px -16px rgba(0, 0, 0, 0.6);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-line: var(--primary-line);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --font-sans: var(--font-inter), var(--font-hind), "Noto Sans Bengali", system-ui, sans-serif;
+  --font-bn: var(--font-hind), "Noto Sans Bengali", system-ui, sans-serif;
+
+  --shadow-card: var(--shadow-sm);
+  --shadow-pop: var(--shadow-md);
+  --shadow-float: var(--shadow-lg);
+
+  --radius-card: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+/* Bangla needs a little more line height for vowel signs */
+:lang(bn) body {
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--ink);
+}
+
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* thin scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* subtle dotted backdrop used in hero */
+.bg-dots {
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* lesson typography */
+.prose-lesson {
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  color: var(--ink-2);
+}
+.prose-lesson h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 2rem 0 0.75rem;
+  line-height: 1.4;
+}
+.prose-lesson h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-lesson p {
+  margin: 0.85rem 0;
+}
+.prose-lesson ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin: 0.75rem 0;
+}
+.prose-lesson li {
+  margin: 0.3rem 0;
+}
+
+/* recharts: no focus outline box on click */
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+@media print {
+  aside,
+  header,
+  nav {
+    display: none !important;
+  }
 }
